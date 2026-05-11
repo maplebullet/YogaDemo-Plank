@@ -1,0 +1,362 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1040</width>
+    <height>706</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Yoga Plank Timer</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">#MainWindow {
+    background: #eef2f5;
+}
+#titleLabel {
+    color: #14213d;
+    font-size: 24px;
+    font-weight: 700;
+}
+#heatmapPanel, #statsPanel, #statusPanel {
+    background: #ffffff;
+    border: 1px solid #d8e0e8;
+    border-radius: 8px;
+}
+#panelTitleLabel, #statsTitleLabel, #statusTitleLabel {
+    color: #253044;
+    font-size: 16px;
+    font-weight: 700;
+}
+#heatmapHost {
+    background: #ffffff;
+    border: 1px solid #c8d3df;
+}
+#timeLabel {
+    color: #111827;
+    font-family: Consolas, &quot;Microsoft YaHei UI&quot;;
+    font-size: 42px;
+    font-weight: 700;
+}
+#actionLabel {
+    color: #0f766e;
+    font-size: 18px;
+    font-weight: 700;
+}
+#scoreLabel, #pressureLabel, #framesLabel, #modelLabel, #modelDetailLabel, #comLabel, #fileLabel {
+    color: #3f4b5f;
+    font-size: 13px;
+}
+QComboBox {
+    min-height: 34px;
+    border-radius: 6px;
+    border: 1px solid #b9c5d2;
+    background: #ffffff;
+    padding: 0 10px;
+}
+QPushButton {
+    min-height: 38px;
+    border-radius: 6px;
+    border: 1px solid #b9c5d2;
+    background: #f7fafc;
+    color: #1f2937;
+    padding: 0 18px;
+    font-weight: 600;
+}
+QPushButton:hover {
+    background: #edf6ff;
+    border-color: #7aa7d9;
+}
+#startStopButton {
+    background: #176b87;
+    border-color: #176b87;
+    color: #ffffff;
+}
+#startStopButton:hover {
+    background: #12566d;
+}</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="mainLayout">
+    <property name="spacing">
+     <number>14</number>
+    </property>
+    <property name="leftMargin">
+     <number>24</number>
+    </property>
+    <property name="topMargin">
+     <number>22</number>
+    </property>
+    <property name="rightMargin">
+     <number>24</number>
+    </property>
+    <property name="bottomMargin">
+     <number>18</number>
+    </property>
+    <item>
+     <widget class="QLabel" name="titleLabel">
+      <property name="text">
+       <string>Plank Timer Demo</string>
+      </property>
+     </widget>
+    </item>
+    <item>
+     <layout class="QHBoxLayout" name="contentLayout">
+      <property name="spacing">
+       <number>18</number>
+      </property>
+      <item>
+       <widget class="QFrame" name="heatmapPanel">
+        <property name="frameShape">
+         <enum>QFrame::Shape::StyledPanel</enum>
+        </property>
+        <layout class="QVBoxLayout" name="heatmapPanelLayout">
+         <property name="spacing">
+          <number>12</number>
+         </property>
+         <property name="leftMargin">
+          <number>18</number>
+         </property>
+         <property name="topMargin">
+          <number>16</number>
+         </property>
+         <property name="rightMargin">
+          <number>18</number>
+         </property>
+         <property name="bottomMargin">
+          <number>18</number>
+         </property>
+         <item>
+          <widget class="QLabel" name="panelTitleLabel">
+           <property name="maximumSize">
+            <size>
+             <width>16777215</width>
+             <height>50</height>
+            </size>
+           </property>
+           <property name="text">
+            <string>Heatmap</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QWidget" name="heatmapHost" native="true"/>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <layout class="QVBoxLayout" name="sideLayout">
+        <property name="spacing">
+         <number>14</number>
+        </property>
+        <item>
+         <widget class="QFrame" name="statsPanel">
+          <property name="frameShape">
+           <enum>QFrame::Shape::StyledPanel</enum>
+          </property>
+          <layout class="QVBoxLayout" name="statsLayout">
+           <property name="spacing">
+            <number>12</number>
+           </property>
+           <property name="leftMargin">
+            <number>18</number>
+           </property>
+           <property name="topMargin">
+            <number>16</number>
+           </property>
+           <property name="rightMargin">
+            <number>18</number>
+           </property>
+           <property name="bottomMargin">
+            <number>18</number>
+           </property>
+           <item>
+            <widget class="QLabel" name="statsTitleLabel">
+             <property name="text">
+              <string>Stats</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="timeLabel">
+             <property name="text">
+              <string>00:00.0</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="actionLabel">
+             <property name="text">
+              <string>Action: idle</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="scoreLabel">
+             <property name="text">
+              <string>Score: --</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="pressureLabel">
+             <property name="text">
+              <string>Pressure sum: --</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="framesLabel">
+             <property name="text">
+              <string>Inference frames: 0</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <layout class="QHBoxLayout" name="buttonLayout">
+             <property name="spacing">
+              <number>10</number>
+             </property>
+             <item>
+              <widget class="QPushButton" name="startStopButton">
+               <property name="text">
+                <string>Start</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="saveButton">
+               <property name="text">
+                <string>Save</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QFrame" name="statusPanel">
+          <property name="frameShape">
+           <enum>QFrame::Shape::StyledPanel</enum>
+          </property>
+          <layout class="QVBoxLayout" name="statusLayout">
+           <property name="spacing">
+            <number>10</number>
+           </property>
+           <property name="leftMargin">
+            <number>18</number>
+           </property>
+           <property name="topMargin">
+            <number>16</number>
+           </property>
+           <property name="rightMargin">
+            <number>18</number>
+           </property>
+           <property name="bottomMargin">
+            <number>18</number>
+           </property>
+           <item>
+            <widget class="QLabel" name="statusTitleLabel">
+             <property name="text">
+              <string>Device and Model</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QComboBox" name="sourceComboBox"/>
+           </item>
+           <item>
+            <layout class="QHBoxLayout" name="fileControlsLayout">
+             <property name="spacing">
+              <number>10</number>
+             </property>
+             <item>
+              <widget class="QPushButton" name="loadFileButton">
+               <property name="text">
+                <string>Load File</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <widget class="QLabel" name="fileLabel">
+             <property name="text">
+              <string>File: none</string>
+             </property>
+             <property name="wordWrap">
+              <bool>true</bool>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="comLabel">
+             <property name="text">
+              <string>Port: disconnected</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="modelLabel">
+             <property name="text">
+              <string>ONNX Runtime: not ready</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="modelDetailLabel">
+             <property name="text">
+              <string>Waiting for model</string>
+             </property>
+             <property name="wordWrap">
+              <bool>true</bool>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <spacer name="verticalSpacer">
+          <property name="orientation">
+           <enum>Qt::Orientation::Vertical</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>20</width>
+            <height>40</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+       </layout>
+      </item>
+     </layout>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>1040</width>
+     <height>21</height>
+    </rect>
+   </property>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
